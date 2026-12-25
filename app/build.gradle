@@ -11,7 +11,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 def appVersion = "1.62"
 
 base {
-    archivesName.set("AMARadio_${appVersion}")
+    archivesName.set("RadioColombia_${appVersion}")
 }
 
 def getAvailableLocales() {
@@ -103,7 +103,7 @@ android {
             arg("room.schemaLocation", "$projectDir/schemas".toString())
         }
 
-        resValue 'string', 'app_name_untranslated', 'AMARadio'
+        resValue 'string', 'app_name_untranslated', 'Radio Colombia'
         resValue 'string', 'version_name', appVersion
         resValue 'string', 'git_hash', ""
         resValue 'string', 'build_date', ""
@@ -163,7 +163,7 @@ android {
 androidComponents {
     onVariants(selector().all()) { variant ->
         variant.outputs.forEach { output ->
-            output.outputFileName.set("AMARadio_${appVersion}_${variant.flavorName}.apk")
+            output.outputFileName.set("RadioColombia_${appVersion}_${variant.flavorName}.apk")
         }
     }
 }
