@@ -391,11 +391,18 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                         ?: app.favouriteManager.first
                         ?: app.customStationManager.first
 
-                    val stationToSet = restoredStation ?: withContext(Dispatchers.IO) {
-                        val countryCode = com.ounben.amaradio.Utils.getCountryCode(this@PlayerService)
-                        val db = com.ounben.amaradio.database.AMARadioDatabase.getDatabase(this@PlayerService)
-                        db.stationDao().getStationsByCountryCode(countryCode.uppercase()).firstOrNull()?.toDataStation()
-                    }
+                    // Radio Colombia default station: use Sembrando Estéreo only when
+                    // the listener has no previously used, favorite, or custom station.
+                    val stationToSet = restoredStation ?: DataRadioStation(
+                        Name = "Sembrando Estéreo 90.1 FM",
+                        StationUuid = "radio-colombia-sembrando-estereo-901",
+                        StreamUrl = "https://sonic.paulatina.co/8168/stream",
+                        HomePageUrl = "https://sembrandoestereo.com/",
+                        Country = "Colombia",
+                        CountryCode = "CO",
+                        TagsAll = "Colombia, Nariño, Radio",
+                        Language = "Spanish"
+                    )
 
                     stationToSet?.let { station ->
                         withContext(Dispatchers.Main) {
