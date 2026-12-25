@@ -14,7 +14,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          lfs: false
+
+      # The repository import did not transfer the Git LFS database object.
+      # Retrieve that tracked asset from the original public upstream repository.
+      - name: Restore radio database from upstream LFS
+        uses: actions/checkout@v4
+        with:
+          repository: ounben/AMARadio
+          ref: master
+          path: upstream-source
           lfs: true
+
+      - name: Install radio database asset
+        run: |
+          mkdir -p app/src/main/assets/databases
+          cp upstream-source/app/src/main/assets/databases/radio_browser_database.db app/src/main/assets/databases/radio_browser_database.db
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
