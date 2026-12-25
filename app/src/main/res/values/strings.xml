@@ -12,7 +12,7 @@
     <string name="detail_pause">Pause</string>
     <string name="detail_stop">Stop</string>
     <string name="detail_share">Share</string>
-    <string name="detail_play_in_AMARadio">Play in AMARadio</string>
+    <string name="detail_play_in_AMARadio">Play in Radio Colombia</string>
 
     <string name="action_links">Links</string>
     <string name="action_homepage">Homepage</string>
@@ -329,8 +329,8 @@
     <string name="icon_click_trend_increasing">Popularity increasing</string>
     <string name="icon_click_trend_stable">Popularity stable</string>
 
-    <string name="app_name">AMARadio</string>
-    <string name="attribution_player_label" translatable="false">AMARadio Player</string>
+    <string name="app_name">Radio Colombia</string>
+    <string name="attribution_player_label" translatable="false">Radio Colombia Player</string>
     <string name="ad_free_promise">100% Ad-Free &amp; Private</string>
 
     <string name="action_play_in_external">Play in external player</string>
@@ -480,8 +480,8 @@
     <string name="alarm_backup" translatable="false">alarm_backup</string>
     <string name="alarm_fallback_info" translatable="false">alarm_fallback_info</string>
 
-    <string name="widget_name_small">AMARadio Compact</string>
-    <string name="widget_name_full">AMARadio Player</string>
+    <string name="widget_name_small">Radio Colombia Compact</string>
+    <string name="widget_name_full">Radio Colombia Player</string>
     <string name="widget_description_small">Quick player controls</string>
     <string name="widget_description_full">Player and station list</string>
     <string name="detail_create_shortcut">Add to home screen</string>
