@@ -28,7 +28,7 @@ import com.ounben.amaradio.Utils
 import com.ounben.amaradio.utils.UiScaler
 
 // Solid Brand Color
-val AmaradioAmber = Color(0xFFFF8F00) 
+val AmaradioAmber = Color(0xFF19BFC3) 
 val SolidRedError = Color(0xFFFF3333) // Solid Bright Red for Delete/Error in Dark Mode
 val SolidRedErrorLight = Color(0xFFD32F2F) // Solid Red for Delete/Error in Light Mode
 
@@ -41,9 +41,9 @@ val LightOnSurfaceVariant = Color(0xFF444444)
 val LightOutline = Color(0xFFBDBDBD) // Solid Outline
 
 // Opaque Dark Palette
-val DarkBackground = Color(0xFF000000)
-val DarkSurface = Color(0xFF121212)
-val DarkSurfaceVariant = Color(0xFF242424) // Solid Dark Gray
+val DarkBackground = Color(0xFF071B2C)
+val DarkSurface = Color(0xFF0D2A3D)
+val DarkSurfaceVariant = Color(0xFF16394D) // Solid Dark Gray
 val DarkOnBackground = Color(0xFFFFFFFF)
 val DarkOnSurfaceVariant = Color(0xFFBBBBBB)
 val DarkOutline = Color(0xFF444444) // Solid Outline
@@ -52,16 +52,16 @@ val DarkOutline = Color(0xFF444444) // Solid Outline
 val AmaradioDarkColorScheme = darkColorScheme(
     primary = AmaradioAmber,
     onPrimary = Color.Black,
-    primaryContainer = Color(0xFF331E00),
-    onPrimaryContainer = AmaradioAmber,
+    primaryContainer = Color(0xFF123B49),
+    onPrimaryContainer = Color(0xFF8CE9E7),
     secondary = DarkSurfaceVariant,
     onSecondary = Color.White,
     secondaryContainer = Color(0xFF2C2C2C),
     onSecondaryContainer = Color.White,
     tertiary = AmaradioAmber,
     onTertiary = Color.Black,
-    tertiaryContainer = Color(0xFF331E00),
-    onTertiaryContainer = AmaradioAmber,
+    tertiaryContainer = Color(0xFF123B49),
+    onTertiaryContainer = Color(0xFF8CE9E7),
     error = SolidRedError,
     onError = Color.White,
     errorContainer = Color(0xFF8C1D18),
@@ -82,16 +82,16 @@ val AmaradioDarkColorScheme = darkColorScheme(
 val AmaradioLightColorScheme = lightColorScheme(
     primary = AmaradioAmber,
     onPrimary = Color.Black,
-    primaryContainer = Color(0xFFFFECB3),
-    onPrimaryContainer = Color(0xFF3E2723),
+    primaryContainer = Color(0xFFD0F3F2),
+    onPrimaryContainer = Color(0xFF00363A),
     secondary = LightSurfaceVariant,
     onSecondary = Color.Black,
     secondaryContainer = Color(0xFFE0E0E0),
     onSecondaryContainer = Color.Black,
     tertiary = AmaradioAmber,
     onTertiary = Color.Black,
-    tertiaryContainer = Color(0xFFFFECB3),
-    onTertiaryContainer = Color(0xFF3E2723),
+    tertiaryContainer = Color(0xFFD0F3F2),
+    onTertiaryContainer = Color(0xFF00363A),
     error = SolidRedErrorLight,
     onError = Color.White,
     errorContainer = Color(0xFFF9DEDC),
