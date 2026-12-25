@@ -1,8 +1,8 @@
-name: AMARadio CI Workflow
+name: Radio Colombia Android CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [ hotfix-1.62, master ]
   pull_request:
     branches: [ master ]
   workflow_dispatch:
@@ -32,5 +32,5 @@ jobs:
       - name: Upload FOSS Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: AMARadio-FOSS-Debug-APK
+          name: Radio-Colombia-FOSS-Debug-APK
           path: app/build/outputs/apk/foss/debug/*.apk
