@@ -88,57 +88,92 @@ class SplashActivity : ComponentActivity() {
                         Log.e(TAG, "User database pre-warm on Dispatchers.IO failed", t)
                     }
 
-                    // Seed Sembrando Estéreo into the shared Radio Browser station catalog,
-                    // not the user's separate custom-stations collection.
+                    // Seed verified Colombian online stations into the shared catalogue.
+                    // Keep each station idempotent so startup never creates duplicates.
                     try {
                         val stationDao = AMARadioDatabase.getDatabase(applicationContext).stationDao()
-                        val streamUrl = "https://sonic.paulatina.co/8168/stream"
-                        if (stationDao.getStationByUrl(streamUrl) == null) {
-                            stationDao.syncBatch(
-                                listOf(
-                                    com.ounben.amaradio.database.StationEntity(
-                                        stationId = null,
-                                        name = "Sembrando Estéreo 90.1 FM",
-                                        url = streamUrl,
-                                        homepage = "https://sembrandoestereo.com/",
-                                        favicon = "",
-                                        creation = "2026-12-26 00:00:00",
-                                        country = "Colombia",
-                                        language = "Spanish",
-                                        tags = "regional,musica,colombia",
-                                        votes = 0,
-                                        subcountry = "Nariño",
-                                        clickCount = 0,
-                                        clickTrend = 0,
-                                        clickTimestamp = null,
-                                        codec = "MP3",
-                                        lastCheckOk = 1,
-                                        lastCheckTime = null,
-                                        bitrate = 128,
-                                        urlCache = streamUrl,
-                                        lastCheckOkTime = "2026-12-26 00:00:00",
-                                        hls = 0,
-                                        changeUuid = null,
-                                        stationUuid = "radio-colombia-sembrando-estereo-901",
-                                        countryCode = "CO",
-                                        lastLocalCheckTime = null,
-                                        countrySubdivisionCode = null,
-                                        geoLat = null,
-                                        geoLong = null,
-                                        sslError = 0,
-                                        languageCodes = "spa",
-                                        extendedInfo = 0,
-                                        serverUuid = null,
-                                        lastChangeTime = "2026-12-26 00:00:00"
-                                    )
-                                )
+                        val seededStations = listOf(
+                            com.ounben.amaradio.database.StationEntity(
+                                stationId = null,
+                                name = "Sembrando Estéreo 90.1 FM",
+                                url = "https://sonic.paulatina.co/8168/stream",
+                                homepage = "https://sembrandoestereo.com/",
+                                favicon = "",
+                                creation = "2026-12-26 00:00:00",
+                                country = "Colombia",
+                                language = "Spanish",
+                                tags = "regional,musica,colombia",
+                                votes = 0,
+                                subcountry = "Nariño",
+                                clickCount = 0,
+                                clickTrend = 0,
+                                clickTimestamp = null,
+                                codec = "MP3",
+                                lastCheckOk = 1,
+                                lastCheckTime = null,
+                                bitrate = 128,
+                                urlCache = "https://sonic.paulatina.co/8168/stream",
+                                lastCheckOkTime = "2026-12-26 00:00:00",
+                                hls = 0,
+                                changeUuid = null,
+                                stationUuid = "radio-colombia-sembrando-estereo-901",
+                                countryCode = "CO",
+                                lastLocalCheckTime = null,
+                                countrySubdivisionCode = null,
+                                geoLat = null,
+                                geoLong = null,
+                                sslError = 0,
+                                languageCodes = "spa",
+                                extendedInfo = 0,
+                                serverUuid = null,
+                                lastChangeTime = "2026-12-26 00:00:00"
+                            ),
+                            com.ounben.amaradio.database.StationEntity(
+                                stationId = null,
+                                name = "Radio Recuerdo Gospel (Florencia)",
+                                url = "https://stream.zeno.fm/n2p0cqfptp8uv",
+                                homepage = "https://www.cnvradio.com.co/",
+                                favicon = "",
+                                creation = "2026-12-26 00:00:00",
+                                country = "Colombia",
+                                language = "Spanish",
+                                tags = "gospel,cristiana,florencia,caqueta",
+                                votes = 0,
+                                subcountry = "Caquetá",
+                                clickCount = 0,
+                                clickTrend = 0,
+                                clickTimestamp = null,
+                                codec = "MP3",
+                                lastCheckOk = 1,
+                                lastCheckTime = null,
+                                bitrate = 0,
+                                urlCache = "https://stream.zeno.fm/n2p0cqfptp8uv",
+                                lastCheckOkTime = "2026-12-26 00:00:00",
+                                hls = 0,
+                                changeUuid = null,
+                                stationUuid = "radio-colombia-recuerdo-gospel-florencia",
+                                countryCode = "CO",
+                                lastLocalCheckTime = null,
+                                countrySubdivisionCode = null,
+                                geoLat = null,
+                                geoLong = null,
+                                sslError = 0,
+                                languageCodes = "spa",
+                                extendedInfo = 0,
+                                serverUuid = null,
+                                lastChangeTime = "2026-12-26 00:00:00"
                             )
-                            Log.i(TAG, "Sembrando Estéreo seeded into the shared station catalog")
+                        )
+                        seededStations.forEach { station ->
+                            if (stationDao.getStationByUrl(station.url ?: "") == null) {
+                                stationDao.syncBatch(listOf(station))
+                                Log.i(TAG, "Seeded Colombian station: ${station.name}")
+                            }
                         }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (t: Throwable) {
-                        Log.e(TAG, "Sembrando Estéreo catalog seeding failed", t)
+                        Log.e(TAG, "Colombian station catalogue seeding failed", t)
                     }
                 }
 
