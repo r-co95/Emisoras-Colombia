@@ -1,7 +1,5 @@
 package com.ounben.amaradio.ui
 
-import android.content.Intent
-import android.net.Uri
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -87,11 +85,6 @@ fun ColombianDirectoryScreen() {
                         webChromeClient = WebChromeClient()
                         webViewClient = WebViewClient()
                         loadUrl("https://www.radiotune.fm/es-co/colombia")
-                    }
-                },
-                update = { view ->
-                    if (view.url != "https://www.radiotune.fm/es-co/colombia") {
-                        view.loadUrl("https://www.radiotune.fm/es-co/colombia")
                     }
                 }
             )
