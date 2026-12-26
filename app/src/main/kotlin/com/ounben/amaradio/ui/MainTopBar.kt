@@ -83,9 +83,9 @@ fun MainTopBar(
         }
     }
 
-    Box(modifier = Modifier.fillMaxWidth().background(Color(0xFF071B35))) {
+    Box(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)) {
         TopAppBar(
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = Color(0xFF071B35), titleContentColor = Color.White, navigationIconContentColor = Color.White, actionIconContentColor = Color.White),
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface, titleContentColor = MaterialTheme.colorScheme.onSurface, navigationIconContentColor = MaterialTheme.colorScheme.onSurface, actionIconContentColor = MaterialTheme.colorScheme.onSurface),
             title = {
                 if (isSearching) {
                     TextField(
@@ -97,14 +97,14 @@ fun MainTopBar(
                             }
                         },
                         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).focusRequester(focusRequester),
-                        placeholder = { Text(stringResource(R.string.searchpreference_search), color = Color(0xFFB8C9D8)) },
+                        placeholder = { Text(stringResource(R.string.searchpreference_search), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                         singleLine = true,
                         colors = TextFieldDefaults.colors(
-                            focusedContainerColor = Color(0xFF173D59),
-                            unfocusedContainerColor = Color(0xFF173D59),
+                            focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
                             focusedIndicatorColor = Color.Transparent,
                             unfocusedIndicatorColor = Color.Transparent,
-                            cursorColor = Color(0xFF19D5D2)
+                            cursorColor = AmaradioAmber
                         ),
                         keyboardOptions = KeyboardOptions(
                             imeAction = ImeAction.Search,
@@ -115,7 +115,7 @@ fun MainTopBar(
                 } else {
                     val titleText = stringResource(R.string.app_name)
                     val titleStyle = LocalTextStyle.current.copy(
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp
                     )
