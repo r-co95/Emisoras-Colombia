@@ -31,6 +31,43 @@ jobs:
           mkdir -p app/src/main/assets/databases
           cp upstream-source/app/src/main/assets/databases/radio_browser_database.db app/src/main/assets/databases/radio_browser_database.db
 
+      - name: Import official MinTIC Colombia AM/FM directory
+        run: |
+          python -m pip install --quiet openpyxl
+          mkdir -p app/src/main/assets
+          curl -fL 'https://www.mintic.gov.co/portal/maparadio/842/channels-741_RDS_ACT_2026_11.xlsx' -o /tmp/minTIC_stations.xlsx
+          python - <<'PY'
+          import openpyxl, json
+          wb = openpyxl.load_workbook('/tmp/minTIC_stations.xlsx', data_only=True, read_only=True)
+          ws = wb['EMISORAS COLOMBIA NOV 2026']
+          headers = [c for c in next(ws.iter_rows(min_row=7, max_row=7, values_only=True))]
+          rows = []
+          for values in ws.iter_rows(min_row=8, values_only=True):
+              if not values[0]:
+                  continue
+              d = dict(zip(headers, values))
+              rows.append({
+                  'code': str(d.get('CODIGO EMISORA') or '').strip(),
+                  'department': str(d.get('DEPARTAMENTO') or '').strip(),
+                  'municipality': str(d.get('MUNICIPIO') or '').strip(),
+                  'concessionaire': str(d.get('NOMBRE CONCESIONARIO') or '').strip(),
+                  'name': str(d.get('NOMBRE EMISORA') or '').strip(),
+                  'callsign': str(d.get('DISTINTIVO DE LLAMADA') or '').strip(),
+                  'frequency': str(d.get('FRECUENCIA') or '').strip(),
+                  'band': str(d.get('TECNOLOGÍA DE TRANSMISIÓN') or '').strip(),
+                  'programmingClass': str(d.get('CLASE DE\\nEMISORA SEGÚN PROGRAMACIÓN') or '').strip(),
+                  'technicalClass': str(d.get('CLASE DE EMISORA SEGÚN EL PTNRS') or '').strip(),
+                  'serviceArea': str(d.get('CLASE DE EMISORA SEGÚN ÁREA DE SERVICIO') or '').strip(),
+                  'serviceManagement': str(d.get('CLASE DE EMISORA SEGÚN GESTIÓN DEL SERVICIO') or '').strip()
+              })
+          assert len(rows) == 1802, f'Expected 1802 official stations, got {len(rows)}'
+          assert sum(r['band'] == 'AM' for r in rows) == 285
+          assert sum(r['band'] == 'FM' for r in rows) == 1517
+          with open('app/src/main/assets/colombia_stations_2026.json', 'w', encoding='utf-8') as f:
+              json.dump(rows, f, ensure_ascii=False, separators=(',', ':'))
+          print(f"Imported {len(rows)} MinTIC stations: {sum(r['band']=='AM' for r in rows)} AM / {sum(r['band']=='FM' for r in rows)} FM")
+          PY
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
