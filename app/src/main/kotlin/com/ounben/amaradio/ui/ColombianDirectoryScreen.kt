@@ -18,12 +18,22 @@ import org.json.JSONArray
 private data class ColombianBroadcastStation(
     val code: String, val department: String, val municipality: String,
     val concessionaire: String, val name: String, val callsign: String,
-    val frequency: String, val band: String, val programmingClass: String
+    val frequency: String, val band: String, val programmingClass: String,
+    val aliases: List<String> = emptyList()
 )
 
 @Composable
 fun ColombianDirectoryScreen() {
     val context = LocalContext.current
+    // Alias comercial: el registro MinTIC de esta señal figura como RCN RADIO.
+    val stationAliases = remember { mapOf("51584" to listOf("Alerta Manizales")) }
+    fun normalizeSearch(value: String): String =
+        Normalizer.normalize(value, Normalizer.Form.NFD)
+            .replace("\\p{Mn}+".toRegex(), "")
+            .lowercase()
+            .replace("[^a-z0-9]+".toRegex(), " ")
+            .trim()
+
     val stations = remember {
         runCatching {
             val json = context.assets.open("colombia_stations_2026.json").bufferedReader().use { it.readText() }
@@ -43,14 +53,6 @@ fun ColombianDirectoryScreen() {
     var band by remember { mutableStateOf("Todas") }
     var department by remember { mutableStateOf("Todos") }
     val departments = remember(stations) { listOf("Todos") + stations.map { it.department }.distinct().sorted() }
-    // Alias comercial: el registro MinTIC de esta señal figura como RCN RADIO.
-    val stationAliases = remember { mapOf("51584" to listOf("Alerta Manizales")) }
-    fun normalizeSearch(value: String): String =
-        Normalizer.normalize(value, Normalizer.Form.NFD)
-            .replace("\\p{Mn}+".toRegex(), "")
-            .lowercase()
-            .replace("[^a-z0-9]+".toRegex(), " ")
-            .trim()
     val filtered = remember(stations, query, band, department) {
         stations.filter { s ->
             (band == "Todas" || s.band == band) &&
