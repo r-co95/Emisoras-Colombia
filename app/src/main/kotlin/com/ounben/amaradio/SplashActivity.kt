@@ -128,7 +128,6 @@ class SplashActivity : ComponentActivity() {
                                 extendedInfo = 0,
                                 serverUuid = null,
                                 lastChangeTime = "2026-12-26 00:00:00"
-                            ),
                             )
                         )
                         seededStations.forEach { station ->
