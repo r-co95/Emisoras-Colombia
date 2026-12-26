@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
@@ -178,7 +179,7 @@ class SplashActivity : ComponentActivity() {
                             contentDescription = null,
                             modifier = Modifier
                                 .size(120.dp)
-                                .clip(RoundedCornerShape(24.dp))
+                                .clip(CircleShape)
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
