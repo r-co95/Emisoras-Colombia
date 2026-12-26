@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import com.ounben.amaradio.database.AMARadioDatabase
+import com.ounben.amaradio.database.toEntity
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.ui.AMARadioTheme
 import com.ounben.amaradio.ui.AmaradioAmber
@@ -92,6 +93,28 @@ class SplashActivity : ComponentActivity() {
                     // Keep each station idempotent so startup never creates duplicates.
                     try {
                         val stationDao = AMARadioDatabase.getDatabase(applicationContext).stationDao()
+
+                        // Import every healthy online station currently listed for Colombia.
+                        // Paging continues until the API returns an empty page.
+                        try {
+                            val colombiaLoader = com.ounben.amaradio.sync.DatabaseLoader(applicationContext)
+                            var offset = 0
+                            var imported = 0
+                            val pageSize = 500
+                            while (true) {
+                                val page = colombiaLoader.getColombianStationsChunk(offset, pageSize)
+                                if (page == null || page.isEmpty()) break
+                                stationDao.syncBatch(page.map { it.toEntity() })
+                                imported += page.size
+                                offset += page.size
+                                if (page.size < pageSize) break
+                            }
+                            Log.i(TAG, "Imported $imported Colombian online radio stations from Radio Browser")
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (t: Throwable) {
+                            Log.e(TAG, "Colombian online radio directory import failed", t)
+                        }
                         stationDao.deleteStationByUuid("radio-colombia-recuerdo-gospel-florencia")
                         val seededStations = listOf(
                             com.ounben.amaradio.database.StationEntity(
