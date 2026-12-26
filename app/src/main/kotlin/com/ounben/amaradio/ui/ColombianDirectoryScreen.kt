@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import java.text.Normalizer
 import org.json.JSONArray
 
 private data class ColombianBroadcastStation(
@@ -32,7 +33,8 @@ fun ColombianDirectoryScreen() {
                 ColombianBroadcastStation(
                     o.optString("code"), o.optString("department"), o.optString("municipality"),
                     o.optString("concessionaire"), o.optString("name"), o.optString("callsign"),
-                    o.optString("frequency"), o.optString("band"), o.optString("programmingClass")
+                    o.optString("frequency"), o.optString("band"), o.optString("programmingClass"),
+                    stationAliases[o.optString("code")].orEmpty()
                 )
             }
         }.getOrElse { emptyList() }
@@ -41,12 +43,20 @@ fun ColombianDirectoryScreen() {
     var band by remember { mutableStateOf("Todas") }
     var department by remember { mutableStateOf("Todos") }
     val departments = remember(stations) { listOf("Todos") + stations.map { it.department }.distinct().sorted() }
+    // Alias comercial: el registro MinTIC de esta señal figura como RCN RADIO.
+    val stationAliases = remember { mapOf("51584" to listOf("Alerta Manizales")) }
+    fun normalizeSearch(value: String): String =
+        Normalizer.normalize(value, Normalizer.Form.NFD)
+            .replace("\\p{Mn}+".toRegex(), "")
+            .lowercase()
+            .replace("[^a-z0-9]+".toRegex(), " ")
+            .trim()
     val filtered = remember(stations, query, band, department) {
         stations.filter { s ->
             (band == "Todas" || s.band == band) &&
             (department == "Todos" || s.department == department) &&
-            (query.isBlank() || listOf(s.name, s.municipality, s.department, s.frequency, s.callsign, s.concessionaire, s.code)
-                .any { it.contains(query.trim(), ignoreCase = true) })
+            (query.isBlank() || (listOf(s.name, s.municipality, s.department, s.frequency, s.callsign, s.concessionaire, s.code) + s.aliases)
+                .any { normalizeSearch(it).contains(normalizeSearch(query)) })
         }
     }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(horizontal = 16.dp)) {
@@ -79,11 +89,15 @@ fun ColombianDirectoryScreen() {
                     Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
                         Column(Modifier.padding(12.dp)) {
                             Text(station.name, fontWeight = FontWeight.SemiBold, color = Color(0xFF172B3A))
+                            if (station.aliases.isNotEmpty()) {
+                                Text("También conocida como: ${station.aliases.joinToString(" · ")}",
+                                    style = MaterialTheme.typography.bodySmall, color = Color(0xFF526477))
+                            }
                             Text("${station.frequency} · ${station.band} · ${station.municipality}, ${station.department}",
                                 style = MaterialTheme.typography.bodyMedium, color = Color(0xFF087F83))
                             Text("${station.programmingClass} · ${station.callsign} · Código ${station.code}",
                                 style = MaterialTheme.typography.bodySmall, color = Color.DarkGray)
-                            Text("Señal terrestre AM/FM · streaming no confirmado",
+                            Text("Registro oficial AM/FM · streaming no vinculado",
                                 style = MaterialTheme.typography.labelSmall, color = Color.Gray)
                         }
                     }
