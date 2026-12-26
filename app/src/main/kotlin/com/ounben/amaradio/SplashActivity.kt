@@ -29,6 +29,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import com.ounben.amaradio.database.AMARadioDatabase
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
+import com.ounben.amaradio.database.user.CustomStationEntity
 import com.ounben.amaradio.ui.AMARadioTheme
 import com.ounben.amaradio.ui.AmaradioAmber
 import com.ounben.amaradio.utils.LocaleUtils
@@ -81,6 +82,26 @@ class SplashActivity : ComponentActivity() {
                     try {
                         val userDb = AMARadioUserDatabase.getDatabase(applicationContext)
                         userDb.favoriteDao().getAllFavorites()
+                        // Add Sembrando Estéreo once; preserve any user edits afterward.
+                        val customStationDao = userDb.customStationDao()
+                        if (customStationDao.getByUrl("https://sonic.paulatina.co/8168/stream") == null) {
+                            customStationDao.insert(
+                                CustomStationEntity(
+                                    StationUuid = "radio-colombia-sembrando-estereo-901",
+                                    Name = "Sembrando Estéreo 90.1 FM",
+                                    Url = "https://sonic.paulatina.co/8168/stream",
+                                    Homepage = "https://sembrandoestereo.com/",
+                                    Favicon = "",
+                                    Country = "Colombia",
+                                    CountryCode = "CO",
+                                    Tags = "regional, musica, colombia",
+                                    Language = "Spanish",
+                                    Codec = "MP3",
+                                    displayOrder = -100
+                                )
+                            )
+                            Log.i(TAG, "Sembrando Estéreo added to the station catalog")
+                        }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (t: Throwable) {
