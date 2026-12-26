@@ -8,7 +8,7 @@ interface StationDao {
     @Query("SELECT * FROM Station WHERE LastCheckOK = 1 ORDER BY clickcount DESC")
     fun getAllStations(): Flow<List<StationEntity>>
 
-    @Query("SELECT * FROM Station WHERE CountryCode = :code AND LastCheckOK = 1 ORDER BY clickcount DESC")
+    @Query("SELECT * FROM Station WHERE CountryCode = :code AND LastCheckOK = 1 ORDER BY CASE WHEN StationUuid = 'radio-colombia-sembrando-estereo-901' THEN 0 ELSE 1 END, clickcount DESC")
     fun getStationsByCountry(code: String): Flow<List<StationEntity>>
 
     @Query("SELECT * FROM Station WHERE StationUuid = :uuid LIMIT 1")
@@ -31,7 +31,7 @@ interface StationDao {
     @Query("SELECT COUNT(*) FROM Station WHERE LastCheckOK = 1")
     suspend fun getStationCount(): Int
 
-    @Query("SELECT * FROM Station WHERE CountryCode = :countryCode AND LastCheckOK = 1 ORDER BY clickcount DESC LIMIT 300")
+    @Query("SELECT * FROM Station WHERE CountryCode = :countryCode AND LastCheckOK = 1 ORDER BY CASE WHEN StationUuid = 'radio-colombia-sembrando-estereo-901' THEN 0 ELSE 1 END, clickcount DESC LIMIT 300")
     suspend fun getStationsByCountryCode(countryCode: String): List<StationEntity>
 
     // Advanced search with various sort options - only functional stations
