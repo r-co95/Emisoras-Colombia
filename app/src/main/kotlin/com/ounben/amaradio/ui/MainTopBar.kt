@@ -3,6 +3,7 @@ package com.ounben.amaradio.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import com.ounben.amaradio.station.DataRadioStation
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -141,7 +142,7 @@ fun MainTopBar(
                                 contentDescription = if (showTitleText) null else titleText,
                                 modifier = Modifier
                                     .size(28.dp)
-                                    .clip(RoundedCornerShape(6.dp)),
+                                    .clip(CircleShape),
                                 tint = Color.Unspecified
                             )
                             if (showTitleText) {
