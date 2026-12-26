@@ -50,8 +50,8 @@
         android:name=".AMARadioApp"
         android:allowBackup="true"
         android:enableOnBackInvokedCallback="true"
-        android:icon="@mipmap/ic_elgato_launcher"
-        android:roundIcon="@mipmap/ic_elgato_launcher_round"
+        android:icon="@drawable/ic_radio_colombia"
+        android:roundIcon="@drawable/ic_radio_colombia"
         android:label="@string/app_name"
         android:theme="@style/MyMaterialTheme"
         android:localeConfig="@xml/locales_config"
@@ -160,7 +160,7 @@
             android:name="com.ounben.amaradio.widget.AMARadioSmallWidgetReceiver"
             android:label="@string/widget_name_small"
             android:description="@string/widget_description_small"
-            android:icon="@mipmap/ic_elgato_launcher"
+            android:icon="@drawable/ic_radio_colombia"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
@@ -175,7 +175,7 @@
             android:name="com.ounben.amaradio.widget.AMARadioFullWidgetReceiver"
             android:label="@string/widget_name_full"
             android:description="@string/widget_description_full"
-            android:icon="@mipmap/ic_elgato_launcher"
+            android:icon="@drawable/ic_radio_colombia"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
