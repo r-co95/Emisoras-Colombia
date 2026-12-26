@@ -83,8 +83,9 @@ fun MainTopBar(
         }
     }
 
-    Box(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)) {
+    Box(modifier = Modifier.fillMaxWidth().background(Color(0xFF071B35))) {
         TopAppBar(
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = Color(0xFF071B35), titleContentColor = Color.White, navigationIconContentColor = Color.White, actionIconContentColor = Color.White),
             title = {
                 if (isSearching) {
                     TextField(
@@ -96,14 +97,14 @@ fun MainTopBar(
                             }
                         },
                         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).focusRequester(focusRequester),
-                        placeholder = { Text(stringResource(R.string.searchpreference_search), color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                        placeholder = { Text(stringResource(R.string.searchpreference_search), color = Color(0xFFB8C9D8)) },
                         singleLine = true,
                         colors = TextFieldDefaults.colors(
-                            focusedContainerColor = MaterialTheme.colorScheme.surface,
-                            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                            focusedContainerColor = Color(0xFF173D59),
+                            unfocusedContainerColor = Color(0xFF173D59),
                             focusedIndicatorColor = Color.Transparent,
                             unfocusedIndicatorColor = Color.Transparent,
-                            cursorColor = AmaradioAmber
+                            cursorColor = Color(0xFF19D5D2)
                         ),
                         keyboardOptions = KeyboardOptions(
                             imeAction = ImeAction.Search,
@@ -114,7 +115,7 @@ fun MainTopBar(
                 } else {
                     val titleText = stringResource(R.string.app_name)
                     val titleStyle = LocalTextStyle.current.copy(
-                        color = AmaradioAmber,
+                        color = Color.White,
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp
                     )
