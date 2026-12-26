@@ -141,7 +141,7 @@ fun MainTopBar(
                                 painter = painterResource(R.drawable.radio_colombia_logo),
                                 contentDescription = if (showTitleText) null else titleText,
                                 modifier = Modifier
-                                    .size(28.dp)
+                                    .size(44.dp)
                                     .clip(CircleShape),
                                 tint = Color.Unspecified
                             )
