@@ -659,7 +659,7 @@ fun StationListItem(
             .heightIn(min = 88.dp),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isPlaying) Color(0xFFE8F8F8) else MaterialTheme.colorScheme.surface
+            containerColor = if (isPlaying) Color(0xFF164D68) else Color(0xFF10324B)
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
@@ -684,9 +684,9 @@ fun StationListItem(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(64.dp)
-                        .clip(RoundedCornerShape(15.dp))
-                        .background(Color(0xFFF1F5F9)),
+                        .size(72.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Color(0xFF071B35)),
                     contentAlignment = Alignment.Center
                 ) {
                     StationIcon(
@@ -705,13 +705,13 @@ fun StationListItem(
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        color = if (isPlaying) Color(0xFF079B9B) else MaterialTheme.colorScheme.onSurface
+                        color = if (isPlaying) Color(0xFF39E2DE) else Color(0xFFF4F8FC)
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = if (flagEmoji.isNotEmpty()) "$flagEmoji  $details" else details,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = Color(0xFFB8C9D8),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.clearAndSetSemantics {}
@@ -721,7 +721,7 @@ fun StationListItem(
                         Text(
                             text = station.TagsAll,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = Color(0xFF9FB5C8),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
