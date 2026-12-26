@@ -110,6 +110,9 @@ interface StationDao {
     """)
     suspend fun searchStations(query: String): List<StationEntity>
 
+    @Query("DELETE FROM Station WHERE StationUuid = :uuid")
+    suspend fun deleteStationByUuid(uuid: String)
+
     @Query("DELETE FROM Station")
     suspend fun deleteAll()
 
