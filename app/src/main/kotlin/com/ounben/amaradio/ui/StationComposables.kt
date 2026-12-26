@@ -652,97 +652,97 @@ fun StationListItem(
         parts.joinToString(", ")
     }
     
-    Row(
+    Card(
         modifier = modifier
             .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .padding(vertical = 8.dp, horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 14.dp, vertical = 5.dp)
+            .heightIn(min = 88.dp),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isPlaying) Color(0xFFE8F8F8) else MaterialTheme.colorScheme.surface
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Row(
             modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
-                .then(
-                    if (useInternalClickable) {
-                        Modifier.combinedClickable(
-                            onClick = onClick,
-                            onLongClick = onLongClick
-                        )
-                    } else Modifier.focusable()
-                )
-                .clearAndSetSemantics {
-                    contentDescription = accessibilityDesc
-                    if (itemCollectionInfo != null) {
-                        collectionItemInfo = itemCollectionInfo
-                    }
-                },
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(modifier = Modifier.size(52.dp), contentAlignment = Alignment.Center) {
-                StationIcon(
-                    stationName = station.Name,
-                    stationUuid = station.StationUuid,
-                    iconUrl = station.IconUrl,
-                    modifier = Modifier.fillMaxSize(),
-                    homepageUrl = station.HomePageUrl
-                )
-            }
-            Spacer(modifier = Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = station.Name,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    color = if (isPlaying) AmaradioAmber else MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = if (flagEmoji.isNotEmpty()) "$flagEmoji $details" else details,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    modifier = Modifier.clearAndSetSemantics {}
-                )
-                if (station.TagsAll.isNotEmpty()) {
-                    Text(
-                        text = station.TagsAll,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+                    .then(if (useInternalClickable) Modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick) else Modifier.focusable())
+                    .clearAndSetSemantics {
+                        contentDescription = accessibilityDesc
+                        if (itemCollectionInfo != null) collectionItemInfo = itemCollectionInfo
+                    },
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(64.dp)
+                        .clip(RoundedCornerShape(15.dp))
+                        .background(Color(0xFFF1F5F9)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    StationIcon(
+                        stationName = station.Name,
+                        stationUuid = station.StationUuid,
+                        iconUrl = station.IconUrl,
+                        modifier = Modifier.fillMaxSize().padding(2.dp),
+                        homepageUrl = station.HomePageUrl
                     )
                 }
+                Spacer(modifier = Modifier.width(14.dp))
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
+                    Text(
+                        text = station.Name,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = if (isPlaying) Color(0xFF079B9B) else MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = if (flagEmoji.isNotEmpty()) "$flagEmoji  $details" else details,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.clearAndSetSemantics {}
+                    )
+                    if (station.TagsAll.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(3.dp))
+                        Text(
+                            text = station.TagsAll,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
             }
-        }
-        
-        if (dragHandle != null) {
-            dragHandle(Modifier.fillMaxHeight())
-        }
-
-        if (showFavoriteIcon) {
-            Box(
-                modifier = Modifier
-                    .minimumInteractiveComponentSize()
-                    .size(48.dp)
-                    .combinedClickable(
-                        onClick = { 
-                            if (!isFavorite) onFavoriteClick() 
-                        },
-                        onLongClick = onLongClick
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                    contentDescription = stringResource(
-                        if (isFavorite) R.string.accessibility_favorite_selected 
-                        else R.string.accessibility_favorite_not_selected
-                    ),
-                    tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
-                )
+            if (dragHandle != null) dragHandle(Modifier.fillMaxHeight())
+            if (showFavoriteIcon) {
+                IconButton(
+                    onClick = { if (!isFavorite) onFavoriteClick() },
+                    modifier = Modifier.size(42.dp)
+                ) {
+                    Icon(
+                        imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                        contentDescription = stringResource(
+                            if (isFavorite) R.string.accessibility_favorite_selected
+                            else R.string.accessibility_favorite_not_selected
+                        ),
+                        tint = if (isFavorite) Color(0xFFFFB800) else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }
