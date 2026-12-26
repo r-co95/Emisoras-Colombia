@@ -58,15 +58,7 @@ fun StationsScreen(
             station.Name.contains("Sembrando", ignoreCase = true)) 0 else 1
     }
 
-    var showOfficialDirectory by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = !showOfficialDirectory, onClick = { showOfficialDirectory = false }, label = { Text("Radio en línea") })
-            FilterChip(selected = showOfficialDirectory, onClick = { showOfficialDirectory = true }, label = { Text("Todas las AM/FM") })
-        }
-        if (showOfficialDirectory) {
-            ColombianDirectoryScreen()
-        } else {
         StationListTemplate(
             stations = visibleStations,
             isGrid = uiState.isGrid,
@@ -79,6 +71,5 @@ fun StationsScreen(
             onFavoriteClick = onFavoriteClick,
             isFavorite = { uuid -> uiState.favoriteIds.contains(uuid) }
         )
-        }
     }
 }
