@@ -174,7 +174,7 @@ class SplashActivity : ComponentActivity() {
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Image(
-                            painter = painterResource(R.drawable.ic_radio_colombia),
+                            painter = painterResource(R.drawable.radio_colombia_logo),
                             contentDescription = null,
                             modifier = Modifier
                                 .size(120.dp)

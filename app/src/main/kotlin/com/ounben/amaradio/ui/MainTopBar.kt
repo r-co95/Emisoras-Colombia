@@ -137,7 +137,7 @@ fun MainTopBar(
 
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                painter = painterResource(R.drawable.ic_radio_colombia),
+                                painter = painterResource(R.drawable.radio_colombia_logo),
                                 contentDescription = if (showTitleText) null else titleText,
                                 modifier = Modifier
                                     .size(28.dp)
