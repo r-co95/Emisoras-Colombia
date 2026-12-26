@@ -43,18 +43,25 @@ fun StationsScreen(
         url?.let { viewModel.loadStations(it) }
     }
 
-    val sembrando = remember(customState.stations) {
-        customState.stations.firstOrNull {
-            it.StreamUrl.contains("sonic.paulatina.co/8168/stream", ignoreCase = true) ||
-                it.Name.contains("Sembrando Estéreo", ignoreCase = true)
-        }
-    }
-    val visibleStations = remember(uiState.filteredStations, customState.stations) {
+    val allStations = remember(uiState.filteredStations, customState.stations) {
         val catalog = uiState.filteredStations
         val custom = customState.stations.filterNot { local ->
             catalog.any { it.StreamUrl.equals(local.StreamUrl, ignoreCase = true) }
         }
         custom + catalog
+    }
+    // Resolve the featured station from the same combined list shown to the user.
+    val sembrando = remember(allStations) {
+        allStations.firstOrNull {
+            it.StreamUrl.contains("sonic.paulatina.co/8168/stream", ignoreCase = true) ||
+                it.Name.contains("Sembrando", ignoreCase = true)
+        }
+    }
+    // The featured station is shown in its own hero card, not repeated in the list.
+    val visibleStations = remember(allStations, sembrando) {
+        allStations.filterNot { station ->
+            sembrando != null && station.StreamUrl.equals(sembrando.StreamUrl, ignoreCase = true)
+        }
     }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
