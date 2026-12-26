@@ -1,5 +1,11 @@
 package com.ounben.amaradio.ui
 
+import android.content.Intent
+import android.net.Uri
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -25,6 +31,7 @@ private data class ColombianBroadcastStation(
 @Composable
 fun ColombianDirectoryScreen() {
     val context = LocalContext.current
+    var source by remember { mutableStateOf("RadioTune") }
     // Alias comercial: el registro MinTIC de esta señal figura como RCN RADIO.
     val stationAliases = remember { mapOf("51584" to listOf("Alerta Manizales")) }
     fun normalizeSearch(value: String): String =
@@ -62,8 +69,33 @@ fun ColombianDirectoryScreen() {
         }
     }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(horizontal = 16.dp)) {
-        Text("Directorio nacional MinTIC", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        Text("1.802 emisoras oficiales · 285 AM · 1.517 FM", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Directorio nacional de emisoras", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("RadioTune: más de 3.000 emisoras · MinTIC: 1.802 registros oficiales", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(selected = source == "RadioTune", onClick = { source = "RadioTune" }, label = { Text("RadioTune · Colombia") })
+            FilterChip(selected = source == "MinTIC", onClick = { source = "MinTIC" }, label = { Text("MinTIC AM/FM") })
+        }
+        if (source == "RadioTune") {
+            AndroidView(
+                modifier = Modifier.fillMaxSize(),
+                factory = { ctx ->
+                    WebView(ctx).apply {
+                        settings.javaScriptEnabled = true
+                        settings.domStorageEnabled = true
+                        settings.mediaPlaybackRequiresUserGesture = true
+                        webChromeClient = WebChromeClient()
+                        webViewClient = WebViewClient()
+                        loadUrl("https://www.radiotune.fm/es-co/colombia")
+                    }
+                },
+                update = { view ->
+                    if (view.url != "https://www.radiotune.fm/es-co/colombia") {
+                        view.loadUrl("https://www.radiotune.fm/es-co/colombia")
+                    }
+                }
+            )
+        } else {
         Spacer(Modifier.height(10.dp))
         OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(),
             label = { Text("Buscar emisora, municipio o frecuencia") }, singleLine = true)
@@ -83,6 +115,7 @@ fun ColombianDirectoryScreen() {
             }
         }
         Text("${filtered.size} resultados", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Directorio oficial MinTIC · 1.802 emisoras", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         if (stations.isEmpty()) {
             Text("El directorio oficial no se pudo cargar. Compruebe que la compilación haya generado el archivo de datos.")
         } else {
@@ -105,6 +138,7 @@ fun ColombianDirectoryScreen() {
                     }
                 }
             }
+        }
         }
     }
 }
