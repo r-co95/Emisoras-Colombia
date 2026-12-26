@@ -54,6 +54,17 @@ class DatabaseLoader(context: Context) {
     }
 
     /**
+     * Fetches only working online radio streams registered in Colombia.
+     * This is the national internet-radio catalogue; it does not imply that
+     * every licensed terrestrial AM/FM frequency has an online stream.
+     */
+    suspend fun getColombianStationsChunk(offset: Int, limit: Int = 500): List<DataRadioStation>? {
+        val endpoint = "json/stations/bycountrycodeexact/CO?limit=$limit&offset=$offset&hidebroken=true&order=name"
+        val responseBody = executeWithRetryAndFailover(endpoint) ?: return null
+        return parseStationsJson(responseBody)
+    }
+
+    /**
      * Fetches incremental changes using /json/stations/lastchange?offset={offset}&limit={limit}.
      * Incremental sync uses ONLY official radio-browser.info servers and skips the mirror server.
      */
