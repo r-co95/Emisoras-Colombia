@@ -129,25 +129,37 @@ fun StationIcon(
     stationUuid: String,
     iconUrl: String?,
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = 8.dp
+    cornerRadius: Dp = 8.dp,
+    homepageUrl: String? = null
 ) {
     val context = LocalContext.current
     val placeholderText = remember(stationName) { StationPlaceholderUtils.extractPlaceholderText(stationName) }
     val placeholderColor = remember(stationUuid) { Color(StationPlaceholderUtils.getPlaceholderColor(stationUuid)) }
 
-    val finalIconUri = remember(stationUuid, iconUrl) {
+    val finalIconUri = remember(stationUuid, iconUrl, homepageUrl) {
         try {
             val iconDir = File(context.filesDir, "station_icons")
             val iconFile = File(iconDir, "$stationUuid.jpg")
+            val suppliedIcon = iconUrl?.takeIf { it.startsWith("http") && it != "null" }
+            val homepageFavicon = try {
+                val site = android.net.Uri.parse(homepageUrl)
+                val host = site.host?.takeIf { it.isNotBlank() }
+                host?.let { "https://$it/favicon.ico" }
+            } catch (_: Throwable) {
+                null
+            }
 
-            if (!iconUrl.isNullOrBlank() && iconUrl.startsWith("file:/")) {
-                android.net.Uri.parse(iconUrl)
-            } else if (iconFile.exists()) {
-                StationIconProvider.getIconUri(stationUuid, stationName)
-            } else if (!iconUrl.isNullOrBlank() && iconUrl != "null" && iconUrl.startsWith("http")) {
-                android.net.Uri.parse(iconUrl)
-            } else {
-                StationIconProvider.getIconUri(stationUuid, stationName)
+            when {
+                !iconUrl.isNullOrBlank() && iconUrl.startsWith("file:/") ->
+                    android.net.Uri.parse(iconUrl)
+                iconFile.exists() ->
+                    StationIconProvider.getIconUri(stationUuid, stationName)
+                suppliedIcon != null ->
+                    android.net.Uri.parse(suppliedIcon)
+                homepageFavicon != null ->
+                    android.net.Uri.parse(homepageFavicon)
+                else ->
+                    StationIconProvider.getIconUri(stationUuid, stationName)
             }
         } catch (t: Throwable) {
             Log.w("StationComposables", "Failed to resolve icon URI for $stationUuid", t)
@@ -673,7 +685,8 @@ fun StationListItem(
                     stationName = station.Name,
                     stationUuid = station.StationUuid,
                     iconUrl = station.IconUrl,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
+                    homepageUrl = station.HomePageUrl
                 )
             }
             Spacer(modifier = Modifier.width(12.dp))
@@ -810,7 +823,8 @@ fun StationGridItem(
                     stationName = station.Name,
                     stationUuid = station.StationUuid,
                     iconUrl = station.IconUrl,
-                    modifier = Modifier.size(80.dp)
+                    modifier = Modifier.size(80.dp),
+                    homepageUrl = station.HomePageUrl
                 )
                 Text(
                     text = station.Name,
