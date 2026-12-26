@@ -29,7 +29,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import com.ounben.amaradio.database.AMARadioDatabase
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
-import com.ounben.amaradio.database.user.CustomStationEntity
 import com.ounben.amaradio.ui.AMARadioTheme
 import com.ounben.amaradio.ui.AmaradioAmber
 import com.ounben.amaradio.utils.LocaleUtils
@@ -82,30 +81,63 @@ class SplashActivity : ComponentActivity() {
                     try {
                         val userDb = AMARadioUserDatabase.getDatabase(applicationContext)
                         userDb.favoriteDao().getAllFavorites()
-                        // Add Sembrando Estéreo once; preserve any user edits afterward.
-                        val customStationDao = userDb.customStationDao()
-                        if (customStationDao.getByUrl("https://sonic.paulatina.co/8168/stream") == null) {
-                            customStationDao.insert(
-                                CustomStationEntity(
-                                    StationUuid = "radio-colombia-sembrando-estereo-901",
-                                    Name = "Sembrando Estéreo 90.1 FM",
-                                    Url = "https://sonic.paulatina.co/8168/stream",
-                                    Homepage = "https://sembrandoestereo.com/",
-                                    Favicon = "",
-                                    Country = "Colombia",
-                                    CountryCode = "CO",
-                                    Tags = "regional, musica, colombia",
-                                    Language = "Spanish",
-                                    Codec = "MP3",
-                                    displayOrder = -100
-                                )
-                            )
-                            Log.i(TAG, "Sembrando Estéreo added to the station catalog")
-                        }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (t: Throwable) {
                         Log.e(TAG, "User database pre-warm on Dispatchers.IO failed", t)
+                    }
+
+                    // Seed Sembrando Estéreo into the shared Radio Browser station catalog,
+                    // not the user's separate custom-stations collection.
+                    try {
+                        val stationDao = AMARadioDatabase.getDatabase(applicationContext).stationDao()
+                        val streamUrl = "https://sonic.paulatina.co/8168/stream"
+                        if (stationDao.getStationByUrl(streamUrl) == null) {
+                            stationDao.syncBatch(
+                                listOf(
+                                    com.ounben.amaradio.database.StationEntity(
+                                        stationId = null,
+                                        name = "Sembrando Estéreo 90.1 FM",
+                                        url = streamUrl,
+                                        homepage = "https://sembrandoestereo.com/",
+                                        favicon = "",
+                                        creation = "2026-12-26 00:00:00",
+                                        country = "Colombia",
+                                        language = "Spanish",
+                                        tags = "regional,musica,colombia",
+                                        votes = 0,
+                                        subcountry = "Nariño",
+                                        clickCount = 1000000,
+                                        clickTrend = 0,
+                                        clickTimestamp = null,
+                                        codec = "MP3",
+                                        lastCheckOk = 1,
+                                        lastCheckTime = null,
+                                        bitrate = 128,
+                                        urlCache = streamUrl,
+                                        lastCheckOkTime = "2026-12-26 00:00:00",
+                                        hls = 0,
+                                        changeUuid = null,
+                                        stationUuid = "radio-colombia-sembrando-estereo-901",
+                                        countryCode = "CO",
+                                        lastLocalCheckTime = null,
+                                        countrySubdivisionCode = null,
+                                        geoLat = null,
+                                        geoLong = null,
+                                        sslError = 0,
+                                        languageCodes = "spa",
+                                        extendedInfo = 0,
+                                        serverUuid = null,
+                                        lastChangeTime = "2026-12-26 00:00:00"
+                                    )
+                                )
+                            )
+                            Log.i(TAG, "Sembrando Estéreo seeded into the shared station catalog")
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "Sembrando Estéreo catalog seeding failed", t)
                     }
                 }
 
