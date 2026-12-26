@@ -121,7 +121,7 @@ class SplashActivity : ComponentActivity() {
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Image(
-                            painter = painterResource(R.drawable.ic_cat_face),
+                            painter = painterResource(R.drawable.ic_radio_colombia),
                             contentDescription = null,
                             modifier = Modifier
                                 .size(120.dp)
@@ -129,8 +129,8 @@ class SplashActivity : ComponentActivity() {
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
-                            text = "AMARadio",
-                            color = AmaradioAmber,
+                            text = "Radio Colombia",
+                            color = Color(0xFF19D3D0),
                             style = MaterialTheme.typography.headlineLarge
                         )
                         Spacer(modifier = Modifier.height(4.dp))
