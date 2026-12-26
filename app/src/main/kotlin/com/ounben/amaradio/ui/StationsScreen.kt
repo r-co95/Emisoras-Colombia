@@ -50,71 +50,15 @@ fun StationsScreen(
         }
         custom + catalog
     }
-    // Resolve the featured station from the same combined list shown to the user.
-    val sembrando = remember(allStations) {
-        allStations.firstOrNull {
-            it.StreamUrl.contains("sonic.paulatina.co/8168/stream", ignoreCase = true) ||
-                it.Name.contains("Sembrando", ignoreCase = true)
-        }
-    }
-    // The featured station is shown in its own hero card, not repeated in the list.
-    val visibleStations = remember(allStations, sembrando) {
-        allStations.filterNot { station ->
-            sembrando != null && station.StreamUrl.equals(sembrando.StreamUrl, ignoreCase = true)
-        }
+    // Keep the user's main station as the first native catalogue row.
+    // No oversized promotional hero: the station uses the same list item and actions
+    // as every other station, matching the compact RadioTune-style browsing layout.
+    val visibleStations = allStations.sortedBy { station ->
+        if (station.StreamUrl.contains("sonic.paulatina.co/8168/stream", ignoreCase = true) ||
+            station.Name.contains("Sembrando", ignoreCase = true)) 0 else 1
     }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Column(
-            Modifier.fillMaxWidth()
-                .background(Brush.verticalGradient(listOf(RadioNavy, RadioBlue)))
-                .padding(horizontal = 18.dp, vertical = 18.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Surface(color = RadioCyan.copy(alpha = 0.16f), shape = RoundedCornerShape(50)) {
-                    Text("🇨🇴  RADIO COLOMBIA", Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                        color = RadioCyan, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.4.sp)
-                }
-                Spacer(Modifier.weight(1f))
-                Icon(Icons.Default.GraphicEq, contentDescription = null, tint = RadioCyan, modifier = Modifier.size(26.dp))
-            }
-            Spacer(Modifier.height(12.dp))
-            Text("La radio que nos une", color = Color.White, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
-            Spacer(Modifier.height(4.dp))
-            Text("Emisoras de Colombia, en un solo lugar.", color = Color(0xFFD1E3F1), style = MaterialTheme.typography.bodyMedium)
-            if (sembrando != null) {
-                Spacer(Modifier.height(15.dp))
-                Surface(onClick = { onStationClick(sembrando) }, shape = RoundedCornerShape(18.dp),
-                    color = Color(0xFF123B59), modifier = Modifier.fillMaxWidth()) {
-                    Row(Modifier.padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(48.dp).clip(CircleShape)
-                            .background(Brush.linearGradient(listOf(RadioCyan, Color(0xFF087D9B)))),
-                            contentAlignment = Alignment.Center) {
-                            Icon(Icons.Default.GraphicEq, contentDescription = null, tint = RadioNavy, modifier = Modifier.size(28.dp))
-                        }
-                        Spacer(Modifier.width(12.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text("EMISORA DESTACADA", color = RadioCyan, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                            Text("Sembrando Estéreo 90.1 FM", color = Color.White, fontWeight = FontWeight.Bold,
-                                style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text("Escuchar en vivo", color = Color(0xFFB9D3E5), style = MaterialTheme.typography.bodySmall)
-                        }
-                        FilledIconButton(onClick = { onStationClick(sembrando) },
-                            colors = IconButtonDefaults.filledIconButtonColors(containerColor = RadioCyan, contentColor = RadioNavy)) {
-                            Icon(Icons.Default.PlayArrow, contentDescription = "Reproducir Sembrando Estéreo")
-                        }
-                    }
-                }
-            }
-        }
-
-        Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("Explorar emisoras", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.weight(1f))
-            Text("${visibleStations.size} emisoras", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelMedium)
-        }
-
         StationListTemplate(
             stations = visibleStations,
             isGrid = uiState.isGrid,
