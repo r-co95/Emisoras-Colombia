@@ -415,7 +415,7 @@ fun StationList(
             modifier = modifier
                 .fillMaxSize()
                 .clipToBounds()
-                .background(MaterialTheme.colorScheme.background)
+                .background(Color(0xFF071B35))
                 .verticalScrollbar(gridState)
                 .semantics { collectionInfo = gridCollectionInfo(stations.size, columnCount) },
             contentPadding = PaddingValues(top = 8.dp, start = 8.dp, end = 8.dp, bottom = 16.dp)
@@ -446,7 +446,7 @@ fun StationList(
             modifier = modifier
                 .fillMaxSize()
                 .clipToBounds()
-                .background(MaterialTheme.colorScheme.background)
+                .background(Color(0xFF071B35))
                 .verticalScrollbar(listState),
             contentPadding = PaddingValues(bottom = 16.dp)
         ) {
