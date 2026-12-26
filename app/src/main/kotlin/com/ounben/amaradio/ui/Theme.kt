@@ -41,12 +41,12 @@ val LightOnSurfaceVariant = Color(0xFF444444)
 val LightOutline = Color(0xFFBDBDBD) // Solid Outline
 
 // Opaque Dark Palette
-val DarkBackground = Color(0xFF071B2C)
-val DarkSurface = Color(0xFF0D2A3D)
-val DarkSurfaceVariant = Color(0xFF16394D) // Solid Dark Gray
-val DarkOnBackground = Color(0xFFFFFFFF)
-val DarkOnSurfaceVariant = Color(0xFFBBBBBB)
-val DarkOutline = Color(0xFF444444) // Solid Outline
+val DarkBackground = Color(0xFFFFFFFF)
+val DarkSurface = Color(0xFFFFFFFF)
+val DarkSurfaceVariant = Color(0xFFEBEBEB) // Solid Dark Gray
+val DarkOnBackground = Color(0xFF000000)
+val DarkOnSurfaceVariant = Color(0xFF444444)
+val DarkOutline = Color(0xFFBDBDBD) // Solid Outline
 
 // Shared Single-Source-of-Truth Color Schemes (used by both App UI and Glance Widgets)
 val AmaradioDarkColorScheme = darkColorScheme(
@@ -160,7 +160,7 @@ fun AMARadioTheme(
         else -> darkTheme
     }
 
-    val colorScheme = if (useDarkTheme) AmaradioDarkColorScheme else AmaradioLightColorScheme
+    val colorScheme = AmaradioLightColorScheme
 
     val view = LocalView.current
     if (!view.isInEditMode) {
