@@ -107,7 +107,7 @@ class SplashActivity : ComponentActivity() {
                                         tags = "regional,musica,colombia",
                                         votes = 0,
                                         subcountry = "Nariño",
-                                        clickCount = 1000000,
+                                        clickCount = 0,
                                         clickTrend = 0,
                                         clickTimestamp = null,
                                         codec = "MP3",
