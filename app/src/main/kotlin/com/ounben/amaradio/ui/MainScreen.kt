@@ -258,8 +258,8 @@ fun MainScreen(
                         modifier = Modifier
                             .navigationBarsPadding()
                             .height(64.dp),
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        containerColor = Color(0xFF071B35),
+                        contentColor = Color(0xFFEAF3FA),
                         tonalElevation = 0.dp,
                         windowInsets = WindowInsets(0, 0, 0, 0)
                     ) {
@@ -269,10 +269,10 @@ fun MainScreen(
                                 selected = isNavItemSelected(screen),
                                 onClick = { onNavItemClick(screen) },
                                 colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = AmaradioAmber,
-                                    selectedTextColor = AmaradioAmber,
-                                    indicatorColor = Color.Transparent,
-                                    unselectedIconColor = MaterialTheme.colorScheme.onSurface
+                                    selectedIconColor = Color(0xFF19D5D2),
+                                    selectedTextColor = Color(0xFF19D5D2),
+                                    indicatorColor = Color(0xFF164D68),
+                                    unselectedIconColor = Color(0xFFB8C9D8)
                                 )
                             )
                         }
